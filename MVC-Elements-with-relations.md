@@ -242,21 +242,8 @@ class CustomersController extends CrudController {
             title: "Customers",
             fields: fields,
             columns: columns,
-            windowDetails: {
-                width: "70%",
-                height: "80%"
-            },
-            grid: {
-                editable: {
-                    window: {
-                        width: "70%",
-                        height: "80%"
-                    }
-                }
-            },
             onView: function (container, model) {
                 app().createWidgets($ctrl.name, container, model);
-
             },
             onEdit: function (container, model) {
             }
