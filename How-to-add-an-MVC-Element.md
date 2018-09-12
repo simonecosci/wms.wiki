@@ -165,3 +165,7 @@ and finally create the view `resources/views/admin/countries.blade.php`
     };
 </script>
 ```
+At this point you can add the menu voice by using the `Application -> Menus` interface
+Click "Add new record" and fill the form
+
+
