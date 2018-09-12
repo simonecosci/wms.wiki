@@ -275,4 +275,4 @@ In fields we have declared for country_id that will be rendered as an html selec
                     valueField: "id"
                 }
 ```
-
+![](http://www.simonecosci.com/storage/app/media/SS-NewCustomer.jpg)
