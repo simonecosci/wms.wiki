@@ -6,8 +6,9 @@ WMS uses a list/detail approach so inside a window you can place a grid that all
 Using WMS the user can manage more then one interface at a time and should't use "open in another window" to see different interfaces.
 The final effect of an entire administrative application is awesome.
 ![](http://www.simonecosci.com/storage/app/media/ui1.jpg)
-Kendo UI provides aout of the box a system to switch theme.
+Kendo UI provides out of the box a system to switch theme.
 ![](https://simonecosci.files.wordpress.com/2018/03/ui2.jpg)
 ![](https://simonecosci.files.wordpress.com/2018/03/ui3.jpg)
+![](https://simonecosci.files.wordpress.com/2018/03/ui4.jpg)
 ![](https://simonecosci.files.wordpress.com/2018/03/ui5.jpg)
 
