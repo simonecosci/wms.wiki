@@ -197,7 +197,7 @@ class CustomersController extends CrudController {
             }
         };
 
-var columns = [{
+        var columns = [{
                 field: "id",
                 title: "ID",
                 hidden: true,
