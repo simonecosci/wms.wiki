@@ -172,7 +172,7 @@ Click "Add new record" and fill the form
 
 Drag'n'drop the menu voice in the tree and click "Save changes".
 Finally click "Publish" and refresh the browser.
-As icons can be found and used these
+Icons can be found here 
 https://docs.telerik.com/kendo-ui/styles-and-layout/icons-web
 (name without k-i-)
 
