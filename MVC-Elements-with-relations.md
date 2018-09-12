@@ -107,7 +107,6 @@ class Customer extends CrudModel {
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Common\CrudController;
 use App\Models\Customer;
 
