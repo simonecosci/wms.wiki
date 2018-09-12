@@ -6,11 +6,16 @@ Let's suppose we have to create the "Customer" Element and that its structure is
 * last_name
 * email
 * country_id
+
 Where country_id is a foreign key to "countries" database table.
 When we create/edit a customer there will be a dropdown containing all the countries where the user have to choose from to assign a specific country to the current customer.
+
 To create the country element you have to first read [here](https://github.com/simonecosci/wms/wiki/How-to-add-an-MVC-Element)
+
 First create the migration:
+
 `php artisan make:migration create_customers_table --create=customers`
+
 edit the file `database/migrations/<date>_create_customers_table.php`
 
 
@@ -56,8 +61,11 @@ class CreateCountriesTable extends Migration
     }
 }
 ```
+
 Then run it
+
 `php artisan migrate`
+
 
 And finally create the 3 MVC files
 ## The Model
