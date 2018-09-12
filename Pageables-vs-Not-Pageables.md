@@ -13,11 +13,11 @@ Normaly 50 records per page are returned but you can increase this by adding
  this.pageSize = 100; 
 ```
 ## Not Pageables
-makrkup for elements which refer to Not Pageables controllers can be displayed as html *select* element
+html markup for elements which refer to **Not Pageables** controllers can be displayed as html *select* element
 ```html
 <select name="country_id" data-bind="value:country_id"></select>
 ```
-and the relative field have to define which controller will be queries
+and the relative field have to define which controller will be queried
 ```javascript
             ...
             country_id: {
@@ -35,7 +35,7 @@ and the relative field have to define which controller will be queries
             }
 ```
 ## Pageables
-Pageables element have to use the ***Chooser*** widget, which is another grid to lookup and filter to select one element in  a milion records.
+Pageables element have to use the ***Chooser*** widget, which is another grid to lookup and filter and finally select one element in a milion of records.
 Markup for the chooser is simple and uses a partial view.
 ```html
 <tr>
@@ -43,7 +43,7 @@ Markup for the chooser is simple and uses a partial view.
         <label for="customer_id">Customer</label>
     </th>
     <td>
-        @include('templates.widgets.chooser', [ 'field' => 'customer_id' ])
+        @include('chooser', [ 'field' => 'customer_id' ])
     </td>
 </tr>
 ```
