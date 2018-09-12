@@ -168,4 +168,11 @@ and finally create the view `resources/views/admin/countries.blade.php`
 At this point you can add the menu voice by using the `Application -> Menus` interface
 Click "Add new record" and fill the form
 
+![](http://www.simonecosci.com/storage/app/media/SS-Create-Voice-Menu.jpg)
+
+Drag'n'drop the menu voice in the tree and click "Save changes".
+Finally click "Publish" and refresh the browser.
+As icons can be found and used these
+https://docs.telerik.com/kendo-ui/styles-and-layout/icons-web
+(name without k-i-)
 
