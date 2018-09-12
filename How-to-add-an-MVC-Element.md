@@ -59,6 +59,8 @@ Now create the model `app/Models/Country.php`
 
 namespace App\Models;
 
+use App\Models\Common\CrudModel;
+
 class Country extends CrudModel {
 
     protected $table = 'countries';
