@@ -12,7 +12,8 @@ https://laravel.com/docs/5.5/migrations#generating-migrations
 
 edit the file `database/migrations/<date>_create_customers_table.php`
 
-```php<?php
+```php
+<?php
 
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
