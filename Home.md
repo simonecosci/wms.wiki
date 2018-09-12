@@ -2,13 +2,15 @@
 ## Hand Made in Italy
 ### 'cause artisans craft for pleasure
 
-WMS is a web administrative application environment designed as a desktop.
+**WMS** is a **web administrative application environment** designed as a desktop.
+
 Every application element is shown as a window.
+
 You can create an empty window and then design it with free html markup or you can follow the wms standard.
 
-WMS uses a list/detail approach so inside a window you can place a grid that allows CRUD operations over the data.
+**WMS** uses a list/detail approach so inside a window you can place a grid that allows **CRUD** operations over the data.
 
-Using WMS the user can manage more then one interface at a time and should't use "open in another window" to see different interfaces.
+Using **WMS** the user can manage more then one interface at a time and should't use "open in another window" to see different interfaces.
 
 The final effect of an entire administrative application is awesome.
 ![](http://www.simonecosci.com/storage/app/media/ui1.jpg)
