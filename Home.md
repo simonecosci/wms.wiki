@@ -1,4 +1,4 @@
-# Welcome to the wms wiki!
+# Welcome to the WMS wiki!
 ## Hand Made in Italy Environment
 ### 'cause artisans craft for pleasure
 
