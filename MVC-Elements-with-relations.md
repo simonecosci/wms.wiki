@@ -79,7 +79,7 @@ And finally create the 3 MVC files
 
 namespace App\Models;
 
-use App\Models\Common\CrudModel
+use App\Models\Common\CrudModel;
 
 class Customer extends CrudModel {
 
