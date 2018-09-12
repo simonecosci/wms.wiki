@@ -1,6 +1,6 @@
 # Welcome to the wms wiki!
 ## Hand Made in Italy
-### 'cause artisans crafts for pleasure
+### 'cause artisans craft for pleasure
 
 WMS is a web administrative application environment designed as a desktop.
 Every application element is shown as a window.
