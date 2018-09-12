@@ -41,13 +41,18 @@ class CreateCustomersTable extends Migration
             $table->string('first_name', 128);
             $table->string('last_name', 128);
             $table->string('email', 128);
+            $table->unsignedInteger('country_id')->nullable();
+            $table->timestamps();
+        });
+        Schema::disableForeignKeyConstraints();
+        Schema::table('customers', function (Blueprint $table) {
             $table->foreign('country_id')
                     ->references('id')
                     ->on('countries')
                     ->onDelete('cascade')
-                    ;
-            $table->timestamps();
+            ;
         });
+        Schema::enableForeignKeyConstraints();
     }
 
     /**
