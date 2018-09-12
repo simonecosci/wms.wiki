@@ -15,3 +15,7 @@ Kendo UI provides out of the box a system to switch theme.
 ![](https://simonecosci.files.wordpress.com/2018/03/ui4.jpg)
 ![](https://simonecosci.files.wordpress.com/2018/03/ui5.jpg)
 
+Users can configure their own interface by settings:
+Wallpaper, Background color, Theme, Culture, Language and decide to persist or not the "window state" (position, size, etc...)
+
+![](http://www.simonecosci.com/storage/app/media/SS-Settings.jpg)
