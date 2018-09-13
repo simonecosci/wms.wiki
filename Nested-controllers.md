@@ -562,9 +562,10 @@ This tells to WMS to use that div to build the orders-products grid.
                 container.find("[name=date]").kendoDateTimePicker({
                     enable: false
                 });
-                controller("orders_products", function () {
+                // async call to get order's products
+                controller("orders-products", function () {
                     var $ctrl = this;
-                    var cols = this.columns.slice(0, -1);
+                    var cols = this.columns.slice(0, -1); // remove the last col (actions) and use only the following  actions
                     cols.push({
                         command: [{
                                 name: "view",
