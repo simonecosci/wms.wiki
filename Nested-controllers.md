@@ -38,6 +38,7 @@ class OrderProduct extends CrudModel {
 ```
 In the view there is not any "window" for these products in orders but only the edit form and the div used to view a single element.
 Even the grid is not defined here but will be defined inside the controller that will shown these data (eg. orders).
+The product_id will be managed by a Chooser in the edit form.
 
 ```html
 <div id="view-{{ $controllerName }}"></div>
@@ -148,7 +149,7 @@ Even the grid is not defined here but will be defined inside the controller that
                                 if (!dataItem.id) {
                                     return "";
                                 }
-                                return '<img src="/storage/products/' + dataItem.id + '_2.jpg" style="width: 50px;">';
+                                return '<img src="/storage/products/' + dataItem.id + '.jpg" style="width: 50px;">';
                             },
                             resizable: true,
                             width: "50px",
@@ -188,77 +189,131 @@ Even the grid is not defined here but will be defined inside the controller that
                     required: true
                 }
             },
-            price: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            discount: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            vat: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            price: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            discount: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            vat: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            price: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            discount: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            vat: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            price: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            discount: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
-            vat: {
-                type: "number",
-                validation: {
-                    required: true
-                }
-            },
+        };
 
+        var columns = [{
+                field: "id",
+                title: "ID",
+                width: 200,
+                hidden: true,
+                filterable: {
+                    ui: function (element) {
+                        element.kendoNumericTextBox({
+                            format: "n0",
+                            decimals: 0,
+                            step: 1
+                        });
+                    },
+                    cell: {
+                        template: function (args) {
+                            args.element.kendoNumericTextBox({
+                                format: "n0",
+                                decimals: 0,
+                                step: 1
+                            });
+                        }
+                    }
+                }
+            }, {
+                field: "quantity",
+                title: "Quantity",
+                format: "{0:n0}",
+                attributes: {
+                    style: "text-align: right"
+                },
+            }, {
+                field: "price",
+                title: "Price",
+                format: "{0:c}",
+                attributes: {
+                    style: "text-align: right"
+                }
+            }, {
+                field: "discount",
+                title: "Discount",
+                format: "{0:p2}",
+                attributes: {
+                    style: "text-align: right"
+                },
+                template: "#:kendo.format('{0:p2}', data.discount/100)#"
+            }, {
+                field: "vat",
+                title: "Vat",
+                format: "{0:p2}",
+                attributes: {
+                    style: "text-align: right"
+                },
+                template: "#:kendo.format('{0:p2}', data.vat/100)#"
+            }, {
+                field: "total",
+                title: "Total Row",
+                format: "{0:c2}",
+                attributes: {
+                    style: "text-align: right"
+                },
+            }
+        };
+
+        this.createUI({
+            schema: {
+                parse: function (response) {
+                    var items = response.data || response;
+                    for (var i = 0; i < items.length; i++) {
+                        var total = items[i].quantity * items[i].price;
+                        total = total - (total * (items[i].discount / 100));
+                        total += total * items[i].vat / 100;
+                        items[i].total = total;
+                    }
+                    response.data = items;
+                    return response;
+                }
+            },
+            pageSize: this.pageSize,
+            windowDetails: {
+                maxHeight: 700,
+                width: 990
+            },
+            fields: fields,
+            columns: columns,
+            onView: function (container, model) {
+                app().createWidgets($ctrl.name, container, model);
+                container.find("[name=price]").kendoNumericTextBox({
+                    enable: false,
+                    format: "c",
+                    min: 0,
+                    decimals: 2
+                });
+                container.find("[name=discount],[name=vat]").kendoNumericTextBox({
+                    enable: false,
+                    format: "##.## '%'",
+                    min: 0,
+                    decimals: 2
+                });
+                container.find("[name=quantity]").kendoNumericTextBox({
+                    enable: false,
+                    format: "n0",
+                    min: 1
+                });
+            },
+            onEdit: function (container, model) {
+                container.find("[name=price]").kendoNumericTextBox({
+                    format: "c",
+                    min: 0,
+                    decimals: 2
+                });
+                container.find("[name=discount],[name=vat]").kendoNumericTextBox({
+                    format: "##.## '%'",
+                    min: 0,
+                    decimals: 2
+                });
+                container.find("[name=quantity]").kendoNumericTextBox({
+                    format: "n0",
+                    min: 1
+                });
+            }
+        });
+    };
+</script>
 ```
+The Order interface will incapsulate the grid because it will be shown when an order is edited or viewed.
+
