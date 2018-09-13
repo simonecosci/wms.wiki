@@ -322,7 +322,7 @@ This is an example of an Orders grid
 ![](http://www.simonecosci.com/storage/app/media/SS-Orders.jpg)
 
 And this is the order detail with a nested grid (orders-products)
-http://www.simonecosci.com/storage/app/media/SS-OrderDetails.jpg
+![](http://www.simonecosci.com/storage/app/media/SS-OrderDetails.jpg)
 
 ## The Order Model
 ```php
