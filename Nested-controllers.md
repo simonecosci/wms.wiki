@@ -365,6 +365,7 @@ And in the view (on the edit/view actions) there will be an async call to orders
 the asyncronous helper function `controller(name, callback)` accepts two parameter:
 * the name of the controller
 * the callback function
+
 the WMS will check if the controller required is already loaded and if not will perform the ajax call to download the inteface elements.
 ```javascript
 controller("orders-products", function() {
