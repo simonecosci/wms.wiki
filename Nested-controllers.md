@@ -595,7 +595,14 @@ This tells to WMS to use that div to build the orders-products grid.
                 app().tabstrip(".tabstrip", container);
                 container.find("[name=note]").kendoEditor(app().ui.editor.FULL);
                 container.find("[name=date]").kendoDateTimePicker();
-                controller("orders_products", function () {
+                /**
+                 * Here we call orders-products controller filtering results for order_id
+                 * this.createGrid(); will create the orders-products grid in the specified container ...
+                 * by default it uses the div with id "grid-orders-products"
+                 * but you can specify another id in the configuration object
+                 * id: "my-grid-of-product"
+                 */
+                controller("orders-products", function () {
                     this.dataSource.filter({field: "order_id", operator: 'eq', value: model.id});
                     this.grid = this.createGrid({
                         container: container,
@@ -607,7 +614,7 @@ This tells to WMS to use that div to build the orders-products grid.
                                 ev.model.set("order", model);
                                 var title = !ev.model.isNew() ? "EDIT" : "NEW";
                                 $(".k-window-title", ev.container.parent()).html(title);
-                                app().onEdit("orders_products", ev.container, ev.model);
+                                app().onEdit("orders-products", ev.container, ev.model);
                             },
                             editable: {
                                 window: {
