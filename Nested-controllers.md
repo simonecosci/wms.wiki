@@ -1,5 +1,5 @@
 There are cases where controllers won't be shown in their own window, but they are rendered inside other views.
-Let's suppose we have the "orders" controller and the "orders_products" controller which have a foreign key to the order they belong to and another foreign key to the product they are refering to.
+Let's suppose we have the "orders" controller and the "orders-products" controller which have a foreign key to the order they belong to and another foreign key to the product they are refering to.
 The classic N-M situation where an order can contain N products and each product can be present in M orders.
 We will have an OrderProduct model class that should look like this:
 ```php
@@ -36,8 +36,10 @@ class OrderProduct extends CrudModel {
     
 }
 ```
-In the view there is not any "window" for these _"products in orders"_ but only the edit form and the div used to view a single element.
-Even the grid is not defined here but will be defined inside the controller that will shown these data (eg. orders).
+In the view, there is not any "window" for these _"products in orders"_.
+There is only the edit form and the div used to view/edit a single element.
+Even the grid is not defined here.
+It but will be defined inside the controller that will shown it (eg. orders).
 The product_id will be managed by a Chooser in the edit form.
 
 ```html
@@ -527,9 +529,11 @@ This tells to WMS to use that div to build the orders-products grid.
             fields: fields,
             columns: columns,
             window: {
+                // main window size
                 width: "70%"
             },
             windowDetails: {
+                // view window size
                 maxHeight: 700,
                 width: 1000
             },
@@ -545,6 +549,7 @@ This tells to WMS to use that div to build the orders-products grid.
                 toolbar: ["create", "excel"],
                 editable: {
                     window: {
+                        // edit window size
                         maxHeight: 700,
                         width: "70%"
                     }
