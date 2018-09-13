@@ -3,6 +3,7 @@ Creating a simple empty window is quite simple.
 create a controller and a view (you don't need a model)
 
 ## The Controller
+`/App/Http/Controllers/MyEmptyController.php`
 ```php
 <?php
 
@@ -12,20 +13,21 @@ use App\Http\Controllers\Common\Controller;
 
 class MyEmptyController extends Controller {
 
-    protected $view = 'admin.my-empty';
+    protected $view = 'admin.my-empty-view';
 
 }
 ```
 
 ## The View
+`/resources/views/admin/my-empty-view.blade.php`
 ```html
-<div id="window-my-empty">    
+<div id="window-my-empty-view">    
 </div>
-<script id="script-my-empty">
-    app().controllers['my-empty'].run = function () {
-        this.name = "about";
+<script id="script-my-empty-view">
+    app().controllers['my-empty-view'].run = function () {
+        this.name = "my-empty-view";
         this.stackOnOpen = false;
-        this.window = $("#window-my-empty").kendoWindow({
+        this.window = $("#window-my-empty-view").kendoWindow({
             actions: ["minimize", "maximize", "Close"],
             height: "400px",
             width: "600px",
@@ -37,7 +39,7 @@ class MyEmptyController extends Controller {
             deactivate: function() {
                 this.destroy();
                 setTimeout(function () {
-                    delete app().controllers['my-empty'];
+                    delete app().controllers['my-empty-view'];
                 }, 50);
             }
         }).data("kendoWindow");
