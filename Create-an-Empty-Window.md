@@ -47,3 +47,7 @@ class MyEmptyController extends Controller {
     };
 </script>
 ```
+Add the voice in the menu controller or open a javascript console and type:
+```javascript
+controller("my-empty-view", function() { this.window.open(); });
+```
