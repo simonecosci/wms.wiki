@@ -41,8 +41,8 @@ Even the grid is not defined here but will be defined inside the controller that
 The product_id will be managed by a Chooser in the edit form.
 
 ```html
-<div id="view-{{ $controllerName }}"></div>
-<div style="display: none" id="editForm-popup-template-{{ $controllerName }}" type="x-kendo/template">
+<div id="view-orders-products"></div>
+<div style="display: none" id="editForm-popup-template-orders-products" type="x-kendo/template">
     <div class="editForm-popup">
         <div class="divEdit">
             <table class="tableEdit">
@@ -93,9 +93,9 @@ The product_id will be managed by a Chooser in the edit form.
         </div>
     </div>
 </div>
-<script id="script-{{ $controllerName }}">
-    app().controllers['{{ $controllerName }}'].run = function () {
-        this.name = '{{ $controllerName }}';
+<script id="script-orders-products">
+    app().controllers['orders-products'].run = function () {
+        this.name = 'orders-products';
         this.pageable = true;
         this.pageSize = 10;
         var $ctrl = this;
