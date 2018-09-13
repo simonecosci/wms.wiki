@@ -1,7 +1,7 @@
 There are cases where controllers won't be shown in their own window, but they are rendered inside other views.
 Let's suppose we have the "orders" controller and the "orders_products" controller which have a foreign key to the order they belong to and another foreign key to the product they are refering to.
 The classic N-M situation where an order can contain N products and each product can be present in M orders.
-We will have a model that should look like this:
+We will have an OrderProduct model class that should look like this:
 ```php
 <?php
 
@@ -316,4 +316,305 @@ The product_id will be managed by a Chooser in the edit form.
 </script>
 ```
 The Order interface will incapsulate the grid because it will be shown when an order is edited or viewed.
+This is an example of an Orders grid
+![](http://www.simonecosci.com/storage/app/media/SS-Orders.jpg)
 
+And this is the order detail with a nested grid (orders-products)
+http://www.simonecosci.com/storage/app/media/SS-OrderDetails.jpg
+
+## The Order Model
+```php
+<?php
+
+namespace App\Models;
+
+use App\Mail\OrderPlaced;
+use App\Utils\OrderEncoder;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\File;
+
+class Order extends CrudModel {
+
+    protected $table = 'orders';
+    protected $fillable = [
+        'customer_id',
+        'date',
+        'status',
+        'total',
+        'note',
+    ];
+
+    public static function query() {
+        return parent::query()->with(['products']);
+    }
+
+    public function products() {
+        return $this->hasMany(OrderProduct::class);
+    }
+
+    public function customer() {
+        return $this->belongsTo(Customer::class);
+    }
+
+}
+```
+
+And in the view (on the edit/view actions) there will be an async call to orders-products controller to retrive the products ordered in the current order.
+the asyncronous helper function `controller(name, callback)` accepts two parameter:
+* the name of the controller
+* the callback function
+the WMS will check if the controller required is already loaded and if not will perform the ajax call to download the inteface elements.
+```javascript
+controller("orders-products", function() {
+    // here you are in the controller namespace
+    // use this to refer to nested elements
+});
+```
+
+inside the edit template of the order there should be a div with id "grid-orders-products".
+This tells to WMS to use that div to build the orders-products grid.
+
+```html
+<div id="window-orders">
+    <div id="grid-orders"></div>
+    <div id="view-orders"></div>
+</div>
+
+<div style="display: none" id="editForm-popup-template-{{ $controllerName }}" type="x-kendo/template">
+    <div class="editForm-popup">
+        <div id="tabstrip" class="tabstrip">
+            <ul>
+                <li class="k-state-active">General</li>
+                <li>Products ordered</li>
+            </ul>
+            <div>
+                <div class="divEdit">
+                    <table class="tableEdit">
+                        <tr>
+                            <th>
+                                <label for="customer_id">Customer</label>
+                            </th>
+                            <td>
+                                @include('chooser', [ 'field' => 'customer_id' ])
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for="date">Date</label>
+                            </th>
+                            <td>
+                                <input name="date" required="required" data-bind="value:date">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label for="note">Note</label>
+                            </th>
+                            <td>
+                                <textarea class="k-textbox" style="height: 200px" name="note" data-bind="value:note"></textarea>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <div id='grid-orders-products'></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script id="script-orders">
+    app().controllers['orders'].run = function () {
+        this.name = 'orders';
+        this.pageable = true;
+        var $ctrl = this;
+        var fields = {
+            id: {
+                type: "number",
+                editable: false,
+                nullable: true
+            },
+            date: {
+                type: "date",
+                validation: {
+                    required: true
+                }
+            },
+            note: {
+                validation: {
+                    required: false
+                }
+            },
+            customer_id: {
+                defaultValue: null,
+                type: "number",
+                validation: {
+                    required: false,
+                    nullable: true
+                },
+                chooser: {
+                    controllerName: this.name,
+                    field: "customer_id",
+                    controller: "customers",
+                    path: "admin/customers",
+                    display: ['first_name', 'last_name', 'email'],
+                    columns: [{
+                            title: 'Name',
+                            field: 'first_name'
+                        }, {
+                            title: 'Surname',
+                            field: 'last_name'
+                        }, {
+                            title: 'Email',
+                            field: 'email'
+                        }],
+                    sort: [{
+                            field: "first_name",
+                            dir: "asc"
+                        }, {
+                            field: "last_name",
+                            dir: "asc"
+                        }]
+                }
+            }
+        };
+
+
+        var columns = [{ 
+                field: "id",
+                title: "ID",
+                width: 150,
+                filterable: {
+                    ui: function (element) {
+                        element.kendoNumericTextBox({
+                            format: "n0",
+                            decimals: 0,
+                            step: 1
+                        });
+                    },
+                    cell: {
+                        template: function (args) {
+                            args.element.kendoNumericTextBox({
+                                format: "n0",
+                                decimals: 0,
+                                step: 1
+                            });
+                        }
+                    }
+                }
+            }, {
+                width: 150,
+                field: "customer.last_name",
+                title: "Last name"
+            }, {
+                width: 150,
+                field: "customer.first_name",
+                title: "First name"
+            }, {
+                width: 200,
+                field: "date",
+                title: "date",
+                format: "{0:dd-MM-yyyy HH:mm:ss}"
+            }
+        };
+
+        this.createUI({
+            dataSourceOptions: {
+                sort: [{field: "date", dir: "desc"}],
+            },
+            commandPlace: "first", // place buttons view/edit/delete
+            title: "Orders",
+            fields: fields,
+            columns: columns,
+            window: {
+                width: "70%"
+            },
+            windowDetails: {
+                maxHeight: 700,
+                width: 1000
+            },
+            grid: {
+                excel: {
+                    fileName: "Kendo UI Grid Export.xlsx",
+                    proxyURL: "https://demos.telerik.com/kendo-ui/service/export",
+                    filterable: true,
+                    allPages: true
+                },
+                resizable: true,
+                reorderable: true,
+                toolbar: ["create", "excel"],
+                editable: {
+                    window: {
+                        maxHeight: 700,
+                        width: "70%"
+                    }
+                }
+            },
+            onView: function (container, model) {
+                app().tabstrip(".tabstrip", container);
+                app().createWidgets($ctrl.name, container, model);
+                var text = container.find("[name=note]");
+                text.kendoEditor(app().ui.editor.EMPTY);
+                $(text.data("kendoEditor").body).attr("contenteditable", false);
+                container.find("[name=date]").kendoDateTimePicker({
+                    enable: false
+                });
+                controller("orders_products", function () {
+                    var $ctrl = this;
+                    var cols = this.columns.slice(0, -1);
+                    cols.push({
+                        command: [{
+                                name: "view",
+                                text: " ",
+                                title: "Details",
+                                width: "80px",
+                                iconClass: "k-icon k-i-zoom",
+                                click: function (e) {
+                                    $ctrl.showDetails(e);
+                                }
+                            }]
+                    });
+                    this.dataSource.filter({field: "order_id", operator: 'eq', value: model.id});
+                    this.grid = this.createGrid({
+                        container: container,
+                        toolbar: false,
+                        columns: cols,
+                        editable: false
+                    });
+                });
+            },
+            onEdit: function (container, model) {
+                var title = !model.isNew() ? "<b>EDIT</b>" : "<b>NEW</b>";
+                $(".k-window-title", container.parent()).html(title);
+                app().tabstrip(".tabstrip", container);
+                container.find("[name=note]").kendoEditor(app().ui.editor.FULL);
+                container.find("[name=date]").kendoDateTimePicker();
+                controller("orders_products", function () {
+                    this.dataSource.filter({field: "order_id", operator: 'eq', value: model.id});
+                    this.grid = this.createGrid({
+                        container: container,
+                        toolbar: !model.isNew() && this.acl.create ? ["create"] : false,
+                        columns: this.columns,
+                        grid: {
+                            edit: function (ev) {
+                                ev.model.set("order_id", model.id);
+                                ev.model.set("order", model);
+                                var title = !ev.model.isNew() ? "EDIT" : "NEW";
+                                $(".k-window-title", ev.container.parent()).html(title);
+                                app().onEdit("orders_products", ev.container, ev.model);
+                            },
+                            editable: {
+                                window: {
+                                    maxHeight: 700,
+                                    width: "80%"
+                                }
+                            }
+                        }
+                    });
+                });              
+            }
+        });
+    };
+</script>
+
+ ```
