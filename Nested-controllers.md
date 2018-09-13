@@ -36,10 +36,10 @@ class OrderProduct extends CrudModel {
     
 }
 ```
-In the view, there is not any "window" for these _"products in orders"_.
+In the view, there's not a "window" for these _"products in orders"_.
 There is only the edit form and the div used to view/edit a single element.
 Even the grid is not defined here.
-It but will be defined inside the controller that will shown it (eg. orders).
+It will be defined inside the controller that will show it (eg. orders).
 The product_id will be managed by a Chooser in the edit form.
 
 ```html
