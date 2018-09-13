@@ -29,7 +29,7 @@ class MyEmptyController extends Controller {
             actions: ["Close"],
             height: "400px",
             width: "600px",
-            title: "About",
+            title: "My Empty Window",
             visible: false,
             modal: true,
             activate: function() {
