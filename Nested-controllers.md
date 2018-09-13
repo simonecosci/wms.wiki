@@ -330,10 +330,7 @@ And this is the order detail with a nested grid (orders-products)
 
 namespace App\Models;
 
-use App\Mail\OrderPlaced;
-use App\Utils\OrderEncoder;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\File;
+use App\Models\Common\CrudModel;
 
 class Order extends CrudModel {
 
