@@ -55,7 +55,7 @@ The product_id will be managed by a Chooser in the edit form.
                     <td>
                         <img id="product-image" style="float: left; width: 150px;">
                         <div style="float: left;">
-                            @include('templates.widgets.chooser', [ 'field' => 'product_id' ])
+                            @include('chooser', [ 'field' => 'product_id' ])
                         </div>
                     </td>
                 </tr>
