@@ -26,12 +26,11 @@ class MyEmptyController extends Controller {
         this.name = "about";
         this.stackOnOpen = false;
         this.window = $("#window-my-empty").kendoWindow({
-            actions: ["Close"],
+            actions: ["minimize", "maximize", ""Close"],
             height: "400px",
             width: "600px",
             title: "My Empty Window",
             visible: false,
-            modal: true,
             activate: function() {
                 // ...
             },
