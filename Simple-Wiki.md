@@ -54,6 +54,8 @@ class CreatePagesTable extends Migration
     }
 }
 ```
+Then run the migration
+`php artisan migrate`
 ## Create the admin environment
 We have to create the window to manage the web pages.
 Create the Model
