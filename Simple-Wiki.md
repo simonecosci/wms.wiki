@@ -303,6 +303,8 @@ Now login the admin system and create a new page
 
 ![](http://www.simonecosci.com/storage/app/media/SS-Pages.jpg)
 
-See the public result
+See the public result navigating the url
+
+`http://localhost/<name>`
 
 ![](http://www.simonecosci.com/storage/app/media/SS-Pages2.jpg)
