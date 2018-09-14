@@ -60,6 +60,7 @@ Then run the migration
 
 ## Create the admin environment
 We have to create the window to manage the web pages.
+
 Create the Model
 `/App/Models/Pages.php`
 ```php
