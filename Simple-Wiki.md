@@ -1,5 +1,6 @@
 # How to create a simple Wiki or Content Editor 
 Let's create a simple content html page editor 
+
 First create a database table to handle these fields.
 * name (will be in the fragment of the url)
 * title (title of the page)
