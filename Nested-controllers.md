@@ -2,7 +2,7 @@ There are cases where controllers won't be shown in their own window, but they a
 Let's suppose we have the "orders" controller and the "orders-products" controller which have a foreign key to the order they belong to and another foreign key to the product they are refering to.
 The classic N-M situation where an order can contain N products and each product can be present in M orders.
 We will have an OrderProduct model class that should look like this:
-`app/Models/OrderProduct.php`
+`/App/Models/OrderProduct.php`
 ```php
 <?php
 
