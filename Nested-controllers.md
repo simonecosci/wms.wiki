@@ -37,6 +37,24 @@ class OrderProduct extends CrudModel {
     
 }
 ```
+The Controller is thin
+```php
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Common\CrudController;
+use App\Models\OrderProduct;
+
+class OrdersProductsController extends CrudController {
+
+    public function __construct(OrderProduct $model) {
+        $this->model = $model;
+    }
+}
+```
+
 In the view, there's not a "window" for these _"products in orders"_.
 There is only the edit form and the div used to view/edit a single element.
 Even the grid is not defined here.
