@@ -417,7 +417,7 @@ This tells to WMS to use that div to build the orders-products grid.
     <div id="view-orders"></div>
 </div>
 
-<div style="display: none" id="editForm-popup-template-{{ $controllerName }}" type="x-kendo/template">
+<div style="display: none" id="editForm-popup-template-orders" type="x-kendo/template">
     <div class="editForm-popup">
         <div id="tabstrip" class="tabstrip">
             <ul>
