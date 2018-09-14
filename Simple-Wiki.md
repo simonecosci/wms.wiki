@@ -7,7 +7,7 @@ First create a database table to handle these fields.
 * order (order in the menu)
 * visible (flag)
 * content (html of the page)
-## Create the admin controller
+## Create the admin environment
 
 Create the migration first
 `php artisan make:migration create_pages_table --create=pages`
