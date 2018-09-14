@@ -146,7 +146,7 @@ Create the View
                     <label for="content">Content</label>
                 </th>
                 <td>
-                    <textarea style="height: 600px"  class="k-textbox" name="content" required="required" data-bind="value:content"></textarea>
+                    <textarea style="height: 400px"  class="k-textbox" name="content" required="required" data-bind="value:content"></textarea>
                 </td>
             </tr>
         </table>
@@ -299,3 +299,10 @@ Route::get('/{name}', function ($name) {
 });
 
 ```
+Now login the admin system and create a new page
+
+![](http://www.simonecosci.com/storage/app/media/SS-Pages.jpg)
+
+See the public result
+
+![](http://www.simonecosci.com/storage/app/media/SS-Pages2.jpg)
