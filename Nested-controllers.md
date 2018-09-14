@@ -38,6 +38,7 @@ class OrderProduct extends CrudModel {
 }
 ```
 The Controller is thin
+
 `/App/Http/Controllers/Admin/OrdersProductsController.php`
 ```php
 <?php
