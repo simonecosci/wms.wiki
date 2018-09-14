@@ -382,7 +382,11 @@ class Order extends CrudModel {
 ```
 
 And in the view (on the edit/view actions) there will be an async call to orders-products controller to retrive the products ordered in the current order.
-the asyncronous helper function `controller(name, callback)` accepts two parameter:
+the asyncronous helper function 
+
+`controller(name, callback)` 
+
+accepts two parameter:
 * the name of the controller
 * the callback function
 
