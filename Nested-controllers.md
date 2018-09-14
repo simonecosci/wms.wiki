@@ -43,7 +43,7 @@ Even the grid is not defined here.
 It will be defined inside the controller that will show it (eg. orders).
 The product_id will be managed by a Chooser in the edit form.
 
-`app/resources/views/admin/orders-products.blade.php`
+`/app/resources/views/admin/orders-products.blade.php`
 ```html
 <div id="view-orders-products"></div>
 <div style="display: none" id="editForm-popup-template-orders-products" type="x-kendo/template">
@@ -327,7 +327,7 @@ And this is the order detail with a nested grid (orders-products)
 ![](http://www.simonecosci.com/storage/app/media/SS-OrderDetails.jpg)
 
 ## The Order Model
-`app/Models/Order.php`
+`/App/Models/Order.php`
 ```php
 <?php
 
@@ -371,13 +371,22 @@ the WMS will check if the controller required is already loaded and if not will 
 controller("orders-products", function() {
     // here you are in the controller namespace
     // use this to refer to nested elements
+    this.dataSource; // handle the dataSource
+    this.columns; // columns of the grid
+    this.grid; // handle the kendoGrid
+    this.window; // handle the window
+    this.view(1); // view record with id=1
+    this.edit(1); // edit record with id=1
+    this.createUI(); // create the interface
+    this.createGrid(); // create the grid
+    // ...
 });
 ```
 
 inside the edit template of the order there should be a div with id "grid-orders-products".
 This tells to WMS to use that div to build the orders-products grid.
 
-`app/resources/views/admin/orders.blade.php`
+`/app/resources/views/admin/orders.blade.php`
 ```html
 <div id="window-orders">
     <div id="grid-orders"></div>
