@@ -1,4 +1,5 @@
-# How to create a simple Wiki or Content Editor with these fields
+# How to create a simple Wiki or Content Editor 
+Let's create a simple content html page editor 
 * name (will be in the fragment of the url)
 * title (title of the page)
 * order (order in the menu)
