@@ -8,9 +8,12 @@ First create a database table to handle these fields.
 * visible (flag)
 * content (html of the page)
 
-Create the migration first
+Create the migration first using this command
+
 `php artisan make:migration create_pages_table --create=pages`
+
 and edit the migration
+
 `/database/migrations/<date>_create_pages_table.php`
 ```php
 <?php
