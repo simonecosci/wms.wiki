@@ -14,7 +14,7 @@ Create the migration first using this command
 
 and edit the migration
 
-`/database/migrations/<date>_create_pages_table.php`
+`database/migrations/<date>_create_pages_table.php`
 ```php
 <?php
 
@@ -62,7 +62,7 @@ Then run the migration
 We have to create the window to manage the web pages.
 
 Create the Model
-`/App/Models/Pages.php`
+`app/Models/Pages.php`
 ```php
 <?php
 namespace App\Models;
@@ -82,7 +82,7 @@ class Page extends CrudModel {
 }
 ```
 Create the Controller
-`/App/Http/Controllers/Admin/PagesController.php`
+`app/Http/Controllers/Admin/PagesController.php`
 ```php
 <?php
 
@@ -100,7 +100,7 @@ class PagesController extends CrudController {
 }
 ```
 Create the View
-`/resources/views/admin/pages.blade.php`
+`resources/views/admin/pages.blade.php`
 ```html
 <div id="window-{{ $controllerName }}">
     <div id="grid-{{ $controllerName }}"></div>
@@ -255,8 +255,8 @@ Create the View
 ```
 ## Create the public interface
 
-Create the view
-`/resources/views/page.blade.php`
+Create the public view
+`resources/views/page.blade.php`
 ```html
 @extends('layouts.app', ['title' => $page->title])
 
@@ -286,8 +286,8 @@ Create the view
 @endsection    
 ```
 
-Append the route to the end of the file 
-`/routes/web.php`
+Append the route **at the end** of the file 
+`routes/web.php`
 ```php
 ...
 Route::get('/{name}', function ($name) {
