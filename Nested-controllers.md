@@ -2,7 +2,7 @@ There are cases where controllers won't be shown in their own window, but they a
 Let's suppose we have the "orders" controller and the "orders-products" controller which have a foreign key to the order they belong to and another foreign key to the product they are refering to.
 The classic N-M situation where an order can contain N products and each product can be present in M orders.
 We will have an OrderProduct model class that should look like this:
-`/App/Models/OrderProduct.php`
+`app/Models/OrderProduct.php`
 ```php
 <?php
 
@@ -39,7 +39,7 @@ class OrderProduct extends CrudModel {
 ```
 The Controller is thin
 
-`/App/Http/Controllers/Admin/OrdersProductsController.php`
+`app/Http/Controllers/Admin/OrdersProductsController.php`
 ```php
 <?php
 
@@ -63,7 +63,7 @@ Even the grid is not defined here.
 It will be defined inside the controller that will show it (eg. orders).
 The product_id will be managed by a Chooser in the edit form.
 
-`/app/resources/views/admin/orders-products.blade.php`
+`resources/views/admin/orders-products.blade.php`
 ```html
 <div id="view-orders-products"></div>
 <div style="display: none" id="editForm-popup-template-orders-products" type="x-kendo/template">
@@ -347,7 +347,7 @@ And this is the order detail with a nested grid (orders-products)
 ![](http://www.simonecosci.com/storage/app/media/SS-OrderDetails.jpg)
 
 ## The Order Model
-`/App/Models/Order.php`
+`app/Models/Order.php`
 ```php
 <?php
 
@@ -410,7 +410,7 @@ controller("orders-products", function() {
 inside the edit template of the order there should be a div with id "grid-orders-products".
 This tells to WMS to use that div to build the orders-products grid.
 
-`/app/resources/views/admin/orders.blade.php`
+`resources/views/admin/orders.blade.php`
 ```html
 <div id="window-orders">
     <div id="grid-orders"></div>
