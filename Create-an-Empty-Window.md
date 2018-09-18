@@ -3,7 +3,7 @@ Creating a simple empty window is quite simple.
 create a controller and a view (you don't need a model)
 
 ## The Controller
-`/App/Http/Controllers/MyEmptyController.php`
+`app/Http/Controllers/MyEmptyController.php`
 ```php
 <?php
 
@@ -19,7 +19,7 @@ class MyEmptyController extends Controller {
 ```
 
 ## The View
-`/resources/views/admin/my-empty-view.blade.php`
+`resources/views/admin/my-empty-view.blade.php`
 ```html
 <div id="window-my-empty-view">    
 </div>
