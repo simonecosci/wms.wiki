@@ -4,11 +4,11 @@
 
 **WMS** is a **web administration application environment** designed as a desktop.
 
-Every application element is shown as a window.
+Most of the application elements are shown as windows with fields and grids.
 
 You can create an empty window and then design it with free html markup or you can follow the wms standard.
 
-**WMS** uses a list/detail approach so inside a window you can place a grid that allows **CRUD** operations over the data.
+**WMS** uses a list/detail approach so inside a window you can place a grid that allows a sort of **CRUD** over the data.
 
 Using **WMS** the user can manage more then one interface at a time and should't use "open in another window" to see different interfaces.
 
