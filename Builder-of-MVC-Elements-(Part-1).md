@@ -11,3 +11,13 @@ Select which fields have to be shown in the main grid as column.
 ![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder3.jpg)
 and finally use "Operations" tabs to create the files.
 ![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder4.jpg)
+once the migration has been generated you can execute artisan command migrate
+
+`php artisan migrate`
+
+At this point you can add the relative voice menu.
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder5.jpg)
+Save, Publish the menu and refresh the page. Now you can click the menu voice and manage your products
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder6.jpg)
+
+
