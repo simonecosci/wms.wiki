@@ -1,0 +1,13 @@
+# MvcElements interface
+The MvcElements controller allows developers to create all they need to scaffold the 3 (MVC) files and the migrations.
+
+Let's create a simple "products" table and the relative controller to manage it.
+
+Open the Application -> Mvc Elements menu and create a new record.
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder1.jpg)
+Add the fields you need to your Data Model grid
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder2.jpg)
+Select which fields have to be shown in the main grid as column.
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder3.jpg)
+and finally use "Operations" tabs to create the files.
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder4.jpg)
