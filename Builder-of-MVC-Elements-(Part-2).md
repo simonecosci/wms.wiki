@@ -10,6 +10,7 @@ and Orders will look something like this
 * id
 * customer_id
 * number
+
 Customers table creation is simple and you can follow the "Products" example.
 In Orders you have also to create a relation between its customer_id column and the customers table. 
 To do it, simply use the "Relations" tab and specify the parameters.
