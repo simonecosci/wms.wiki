@@ -2,7 +2,7 @@
 ## Hand Made in Italy Environment
 ### 'cause artisans craft for pleasure
 
-**WMS** is a **web administrative application environment** designed as a desktop.
+**WMS** is a **web administration application environment** designed as a desktop.
 
 Every application element is shown as a window.
 
