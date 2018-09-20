@@ -128,11 +128,6 @@ and finally create the view `resources/views/admin/countries.blade.php`
                 }
             },
             columns: [{
-                field: "id",
-                title: "ID",
-                width: 200,
-                hidden: true
-            }, {
                     field: "name",
                     title: "Name"
                 }],
