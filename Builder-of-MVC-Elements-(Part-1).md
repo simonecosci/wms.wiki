@@ -1,6 +1,17 @@
 # MvcElements interface
 The MvcElements controller allows developers to create all they need to scaffold the 3 (MVC) files and the migrations.
 
+Our first goal is to obtain a simple application that manage 5 relational entities
+
+* countries
+* customers
+* products
+* orders
+* orders-products
+
+Our final database structure will look like this
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder.jpg)
+
 Let's create a simple "products" table and the relative controller to manage it.
 
 Open the Application -> Mvc Elements menu and create a new record.
