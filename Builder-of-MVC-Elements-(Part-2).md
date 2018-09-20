@@ -18,6 +18,6 @@ To do it, simply use the "Relations" tab and specify the parameters.
 ![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder7.jpg)
 In the columns of the grid you can specify the field "customer.name" which will refer to the related customer on the name property and in this case, in the template you have to use this syntax :
 
-`#: customer ? customer.name : '' #`
+`#: data.customer ? data.customer.name : '' #`
 
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder8.jpg?_)
+
