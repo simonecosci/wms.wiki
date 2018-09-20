@@ -34,4 +34,4 @@ then refresh the migrations
 
 now you'll have 5 records in the MvcElements interface .
 
-for each one of them, create and run the migration and scaffold the code.
+for each one of them, create and run the migration and scaffold the code. Use the voices in the Mvc Example menu to verify that all it's working.
