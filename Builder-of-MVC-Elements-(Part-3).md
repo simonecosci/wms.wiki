@@ -35,3 +35,12 @@ then refresh the migrations
 now you'll have 5 records in the MvcElements interface .
 
 for each one of them, create and run the migration and scaffold the code. Use the voices in the Mvc Example menu to verify that all it's working.
+
+The migrations should be executed following a logic order. Tables without foreign keys first and then the others. In  this particular example a correct order of publication/migration can be this:
+
+1. countries
+2. customers
+3. products
+4. orders
+5. orders-products
+
