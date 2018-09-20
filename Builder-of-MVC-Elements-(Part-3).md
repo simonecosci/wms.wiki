@@ -44,3 +44,4 @@ The migrations should be executed following a logic order. Tables without foreig
 4. orders
 5. orders-products
 
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder15.jpg)
