@@ -25,9 +25,11 @@ $this->call(MenusTableSeeder::class);
 $this->call(MvcElementsTableSeeder::class);
 ```
 dump the autoload
+
 `composer dump-autoload`
 
 then refresh the migrations
+
 `php artisan migrate:fresh --seed`
 
 now you'll have 5 records in the MvcElements interface .
