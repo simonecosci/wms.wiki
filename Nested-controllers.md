@@ -502,25 +502,7 @@ This tells to WMS to use that div to build the orders-products grid.
         var columns = [{ 
                 field: "id",
                 title: "ID",
-                width: 150,
-                filterable: {
-                    ui: function (element) {
-                        element.kendoNumericTextBox({
-                            format: "n0",
-                            decimals: 0,
-                            step: 1
-                        });
-                    },
-                    cell: {
-                        template: function (args) {
-                            args.element.kendoNumericTextBox({
-                                format: "n0",
-                                decimals: 0,
-                                step: 1
-                            });
-                        }
-                    }
-                }
+                width: 150
             }, {
                 width: 150,
                 field: "customer.last_name",
