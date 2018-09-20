@@ -1,0 +1,16 @@
+# Nested grids
+Now we can create the **orders-products** controller which will store the quantity of the ordered products.
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder10.jpg)
+## The DataModel
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder11.jpg)
+## The Relations
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder12.jpg)
+## The Grid
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder13.jpg)
+And after that you can add a "nested" grid to your Orders
+
+Reopen the *order* record in *MvcElements* and add a nested grid to point to *orders-products* on the field *order_id*
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder14.jpg)
+
+Go to Operations and create all files for all controllers made.
+Add them all to the menu except orders-products (which will be nested inside orders), publish the menu and test what you've done.
