@@ -197,7 +197,8 @@ class CustomersController extends CrudController {
                     textField: "name",
                     valueField: "id"
                 }
-            }
+            },
+            country: {}
         };
 
         var columns = [{
