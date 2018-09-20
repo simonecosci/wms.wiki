@@ -220,24 +220,6 @@ The product_id will be managed by a Chooser in the edit form.
                 title: "ID",
                 width: 200,
                 hidden: true,
-                filterable: {
-                    ui: function (element) {
-                        element.kendoNumericTextBox({
-                            format: "n0",
-                            decimals: 0,
-                            step: 1
-                        });
-                    },
-                    cell: {
-                        template: function (args) {
-                            args.element.kendoNumericTextBox({
-                                format: "n0",
-                                decimals: 0,
-                                step: 1
-                            });
-                        }
-                    }
-                }
             }, {
                 field: "quantity",
                 title: "Quantity",
