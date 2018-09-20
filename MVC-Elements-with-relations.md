@@ -45,7 +45,7 @@ class CreateCustomersTable extends Migration
             $table->timestamps();
         });
 
-        Schema::table('priorities', function($table) {
+        Schema::table('customers', function($table) {
             $table->foreign('country_id')
                     ->references('id')
                     ->on('countries')
