@@ -131,25 +131,7 @@ and finally create the view `resources/views/admin/countries.blade.php`
                 field: "id",
                 title: "ID",
                 width: 200,
-                hidden: true,
-                filterable: {
-                    ui: function (element) {
-                        element.kendoNumericTextBox({
-                            format: "n0",
-                            decimals: 0,
-                            step: 1
-                        });
-                    },
-                    cell: {
-                        template: function (args) {
-                            args.element.kendoNumericTextBox({
-                                format: "n0",
-                                decimals: 0,
-                                step: 1
-                            });
-                        }
-                    }
-                }
+                hidden: true
             }, {
                     field: "name",
                     title: "Name"
