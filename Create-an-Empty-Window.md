@@ -21,7 +21,12 @@ class MyEmptyController extends Controller {
 ## The View
 `resources/views/admin/my-empty-view.blade.php`
 ```html
-<div id="window-my-empty-view">    
+<div id="window-my-empty-view">
+    <h1 style="text-align: center">My First Window</h1>
+    <div style="style: padding: 10px">
+        Hello World, I'm your fist window.<br>
+        <button id="closeme" stype="button">Click me to close</button>
+    </div>
 </div>
 <script id="script-my-empty-view">
     app().controllers['my-empty-view'].run = function () {
@@ -44,6 +49,10 @@ class MyEmptyController extends Controller {
             }
         }).data("kendoWindow");
         this.window.center();
+        var self = this;
+        this.window.element.find("#closeme").on("click", function () {
+            self.window.close();
+        });     
     };
 </script>
 ```
