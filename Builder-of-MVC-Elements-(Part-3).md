@@ -17,7 +17,7 @@ Add them all to the menu except orders-products (which will be nested inside ord
 
 # Run this example
 
-If you want to run this complete example open the file `database/seeds/DatabaseSeeder.php` and uncomment (enable) the last call ro **MvcElementsTableSeeder** class
+If you want to run this complete example open the file `database/seeds/DatabaseSeeder.php` and uncomment (enable) the last call to **MvcElementsTableSeeder** class
 
 ```php
 $this->call(UsersTableSeeder::class);
