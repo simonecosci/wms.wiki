@@ -37,8 +37,6 @@ use App\Models\Common\CrudModel;
 
 class Product extends CrudModel {
 
-    use CombineTrait;
-    
     protected $table = 'products';
     protected $uploadFolder = 'products'; // will be placed in /storage/app/public/products/
 
