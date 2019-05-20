@@ -62,7 +62,7 @@ Then run the migration
 We have to create the window to manage the web pages.
 
 Create the Model
-`app/Models/Pages.php`
+`app/Models/Page.php`
 ```php
 <?php
 namespace App\Models;
