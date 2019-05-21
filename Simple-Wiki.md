@@ -309,7 +309,7 @@ See the public result navigating the url
 
 ![](http://www.simonecosci.com/storage/app/media/SS-Pages2.jpg)
 
-My Personal website has been built using this tool in 5 minutes
-`http://www.simonecosci.com/`
+My [Personal website](http://www.simonecosci.com/) has been built using this tool in 5 minutes
+
 ![](http://www.simonecosci.com/storage/simonecosci_website_ss1.JPG)
 ![](http://www.simonecosci.com/storage/simonecosci_website_ss2.JPG)
