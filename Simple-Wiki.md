@@ -301,13 +301,13 @@ Route::get('/{name}', function ($name) {
 ```
 Now login the admin system and create a new page
 
-![](http://www.simonecosci.com/storage/app/media/SS-Pages.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-Pages.JPG)
 
 See the public result navigating the url
 
 `http://localhost/<name>`
 
-![](http://www.simonecosci.com/storage/app/media/SS-Pages2.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-Pages2.JPG)
 
 My [Personal website](http://www.simonecosci.com/) has been built using this tool in 5 minutes
 
