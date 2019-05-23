@@ -323,10 +323,10 @@ The product_id will be managed by a Chooser in the edit form.
 ```
 The Order interface will incapsulate the grid because it will be shown when an order is edited or viewed.
 This is an example of an Orders grid
-![](http://www.simonecosci.com/storage/app/media/SS-Orders.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-Orders.JPG)
 
 And this is the order detail with a nested grid (orders-products)
-![](http://www.simonecosci.com/storage/app/media/SS-OrderDetails.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-OrderDetails.JPG)
 
 ## The Order Model
 `app/Models/Order.php`
