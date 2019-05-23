@@ -1,16 +1,16 @@
 # Nested grids
 Now we can create the **orders-products** controller which will store the quantity of the ordered products.
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder10.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder10.JPG)
 ## The DataModel
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder11.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder11.JPG)
 ## The Relations
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder12.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder12.JPG)
 ## The Grid
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder13.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder13.JPG)
 And after that you can add a "nested" grid to your Orders
 
 Reopen the **order** record in **MvcElements** and add a nested grid to point to **orders-products** on the field **order_id**
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder14.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder14.JPG)
 
 Go to Operations and create all files for all controllers made.
 Add them all to the menu except orders-products (which will be nested inside orders), publish the menu and test what you've done.
@@ -44,4 +44,4 @@ The migrations should be executed following a logic order. Tables without foreig
 4. orders
 5. orders-products
 
-![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder15.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-MVC-Builder15.JPG)
