@@ -86,4 +86,4 @@ customer_id: {
 In this case we are telling WMS that we want to grab data form customers controller with a grid which will display first_name, last_name and email in the columns for filtering and result have to be sorted for (first) first_name and in case of same name for last_name ascending.
 The result will be a dropdown grid where you can easily choose between a lot of records.
 
-![](http://www.simonecosci.com/storage/app/media/SS-Chooser.jpg)
+![](http://www.simonecosci.com/storage/app/media/SS-Chooser.JPG)
